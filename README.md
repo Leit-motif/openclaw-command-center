@@ -134,6 +134,7 @@ If you have `memory/` or `state/` directories, you're good to go.
 | `PORT`               | Server port    | `3333`      |
 | `OPENCLAW_WORKSPACE` | Workspace root | Auto-detect |
 | `OPENCLAW_PROFILE`   | Profile name   | (none)      |
+| `DASHBOARD_SESSIONS_API` | Use sessions API adapter (`sessions_list`/`sessions_history`) | `false` |
 
 ### 🔒 Authentication
 
@@ -184,6 +185,20 @@ mkdir -p ~/your-workspace/cerebro/orphans
 The dashboard will automatically detect and display topic data.
 
 ---
+
+### Sessions API Adapter (optional)
+
+By default, Command Center reads local files and CLI output directly. To force OpenClaw sessions API calls (`sessions_list` + `sessions_history`) through the adapter:
+
+```bash
+DASHBOARD_SESSIONS_API=true node lib/server.js
+```
+
+Quick connector demo:
+
+```bash
+node scripts/demo-sessions-api.js [session-id]
+```
 
 ### Multi-Profile Support
 

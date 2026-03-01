@@ -90,6 +90,9 @@
       "apiKey": null,
       "teamId": null
     },
+    "sessionsApi": {
+      "enabled": false
+    },
     "slack": {
       "enabled": false,
       "webhookUrl": null

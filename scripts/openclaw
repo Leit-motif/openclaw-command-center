@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+const args = process.argv.slice(2);
+if (args.includes('sessions') && args.includes('list')) {
+  console.log(JSON.stringify({ sessions: [ { id: 's1', topic: 'demo', startedAt: new Date().toISOString(), owner: 'amrit' } ] }));
+  process.exit(0);
+}
+if (args.includes('sessions') && args.includes('history')) {
+  const idIdx = args.indexOf('--session-id');
+  const id = idIdx >=0 ? args[idIdx+1] : 's1';
+  console.log(JSON.stringify({ history: [ { id: 'm1', text: 'hello', iso: new Date().toISOString() } ] }));
+  process.exit(0);
+}
+console.log(JSON.stringify({ error: 'unknown' }));
